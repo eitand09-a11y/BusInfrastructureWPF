@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="EitanBusInfrastructure">
+      <HintPath>..\..\eitand09-a11y\EitanBusInfrastructure\Service\bin\Debug\net9.0\EitanBusInfrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Service">
+      <HintPath>..\..\eitand09-a11y\EitanBusInfrastructure\Service\bin\Debug\net9.0\Service.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>
