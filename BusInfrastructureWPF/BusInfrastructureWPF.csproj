@@ -10,7 +10,7 @@
 
   <ItemGroup>
     <Reference Include="EitanBusInfrastructure">
-      <HintPath>..\..\eitand09-a11y\EitanBusInfrastructure\Service\bin\Debug\net9.0\EitanBusInfrastructure.dll</HintPath>
+      <HintPath>..\..\eitand09-a11y\EitanBusInfrastructure\EitanBusInfrastructure\obj\Debug\net8.0\EitanBusInfrastructure.dll</HintPath>
     </Reference>
     <Reference Include="Service">
       <HintPath>..\..\eitand09-a11y\EitanBusInfrastructure\Service\bin\Debug\net9.0\Service.dll</HintPath>

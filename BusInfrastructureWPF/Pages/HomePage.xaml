@@ -1,14 +1,168 @@
-﻿<Page x:Class="BusInfrastructureWPF.Pages.Home"
+﻿<Page x:Class="BusInfrastructureWPF.Pages.HomePage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:local="clr-namespace:BusInfrastructureWPF.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="Home">
+      Background="#F5F8FC"
+      FlowDirection="RightToLeft">
 
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="85"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Navigation Bar -->
+        <Border Grid.Row="0"
+                Background="White"
+                Padding="45,15">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal"
+                            VerticalAlignment="Center">
+
+                    <TextBlock Text="BUS"
+                               FontSize="25"
+                               FontWeight="Bold"
+                               Foreground="#1769AA"/>
+
+                    <TextBlock Text=" INFRASTRUCTURE"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="#25364A"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        Content="התחברות"
+                        Width="125"
+                        Height="42"
+                        Background="#1769AA"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="Login_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1"
+              Margin="65,35">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.1*"/>
+                <ColumnDefinition Width="0.9*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel VerticalAlignment="Center"
+                        Margin="0,0,35,0">
+
+                <TextBlock Text="העתיד של התחבורה הציבורית"
+                           FontSize="17"
+                           Foreground="#1769AA"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,20"/>
+
+                <TextBlock Text="מתכננים תחבורה&#10;חכמה יותר."
+                           FontSize="46"
+                           FontWeight="Bold"
+                           Foreground="#20344A"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,25"/>
+
+                <TextBlock Text="מערכת חכמה לתכנון תשתיות תחבורה ציבורית, המבוססת על מסלולי הנסיעה האמיתיים של תושבי העיר."
+                           FontSize="19"
+                           Foreground="#64748B"
+                           TextWrapping="Wrap"
+                           LineHeight="32"
+                           Margin="0,0,0,35"/>
+
+                <StackPanel Orientation="Horizontal">
+
+                    <Button Content="התחברות למערכת"
+                            Width="175"
+                            Height="50"
+                            Background="#1769AA"
+                            Foreground="White"
+                            FontSize="15"
+                            FontWeight="Bold"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Click="Login_Click"/>
+
+                    <Button Content="הרשמה"
+                            Width="120"
+                            Height="50"
+                            Margin="15,0,0,0"
+                            Background="White"
+                            Foreground="#1769AA"
+                            FontSize="15"
+                            BorderBrush="#1769AA"
+                            BorderThickness="1"
+                            Cursor="Hand"
+                            Click="Register_Click"/>
+                </StackPanel>
+
+            </StackPanel>
+
+            <!-- Information Card -->
+            <Border Grid.Column="1"
+                    Background="White"
+                    CornerRadius="25"
+                    Padding="35"
+                    Margin="25,30,0,30">
+
+                <StackPanel VerticalAlignment="Center">
+
+                    <TextBlock Text="איך זה עובד?"
+                               FontSize="27"
+                               FontWeight="Bold"
+                               Foreground="#20344A"
+                               Margin="0,0,0,30"/>
+
+                    <TextBlock Text="01"
+                               FontSize="17"
+                               FontWeight="Bold"
+                               Foreground="#1769AA"/>
+
+                    <TextBlock Text="התושבים משתפים מסלולים"
+                               FontSize="19"
+                               FontWeight="SemiBold"
+                               Foreground="#20344A"
+                               Margin="0,5,0,25"/>
+
+                    <TextBlock Text="02"
+                               FontSize="17"
+                               FontWeight="Bold"
+                               Foreground="#1769AA"/>
+
+                    <TextBlock Text="המערכת מנתחת את נתוני הנסיעות"
+                               FontSize="19"
+                               FontWeight="SemiBold"
+                               Foreground="#20344A"
+                               TextWrapping="Wrap"
+                               Margin="0,5,0,25"/>
+
+                    <TextBlock Text="03"
+                               FontSize="17"
+                               FontWeight="Bold"
+                               Foreground="#1769AA"/>
+
+                    <TextBlock Text="נציג העיר מפעיל את הכנת התשתית"
+                               FontSize="19"
+                               FontWeight="SemiBold"
+                               Foreground="#20344A"
+                               TextWrapping="Wrap"
+                               Margin="0,5,0,0"/>
+
+                </StackPanel>
+            </Border>
+
+        </Grid>
     </Grid>
 </Page>
+
