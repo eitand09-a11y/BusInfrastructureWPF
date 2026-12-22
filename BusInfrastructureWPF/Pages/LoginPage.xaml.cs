@@ -46,14 +46,9 @@ namespace BusInfrastructureWPF.Pages
 
             try
             {
-                CityRepresentativeList cityRepresentatives =
-                    await busService.GetAllCityRepresentatives();
+                CityRepresentativeList cityRepresentatives = await busService.GetAllCityRepresentatives();
 
-                CityRepresentative representative =
-                    cityRepresentatives.Find(x =>
-                        x.Email == email &&
-                        x.Pass == pass &&
-                        x.Is_active);
+                CityRepresentative representative = cityRepresentatives.Find(x => x.Email == email && x.Pass == pass && x.Is_active);
 
                 if (representative != null)
                 {
@@ -66,16 +61,13 @@ namespace BusInfrastructureWPF.Pages
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
 
-                    // בהמשך נעבור לעמוד נציג העיר
+                    NavigationService.Navigate(new UserHomePage());
                 }
                 else
                 {
                     ProfileList profiles = await busService.GetAllProfiles();
 
-                    Profile profile = profiles.Find(x =>
-                        x.Email == email &&
-                        x.Pass == pass &&
-                        x.Is_active);
+                    Profile profile = profiles.Find(x => x.Email == email && x.Pass == pass && x.Is_active);
 
                     if (profile != null)
                     {
@@ -88,7 +80,7 @@ namespace BusInfrastructureWPF.Pages
                             MessageBoxButton.OK,
                             MessageBoxImage.Information);
 
-                        // בהמשך נעבור לעמוד משתמש רגיל
+                        NavigationService.Navigate(new UserHomePage());
                     }
                     else
                     {

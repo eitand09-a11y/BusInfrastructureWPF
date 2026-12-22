@@ -13,11 +13,17 @@ namespace BusInfrastructureWPF
 
         public static bool IsRepresentative { get; set; }
 
+
+        // דוגמאות לשימוש במחלקה
         //if (AppSession.IsRepresentative)
         //{
         //    // המשתמש הוא נציג עיר
         //}
 
         //Cities city = AppSession.CurrentUser.City;
+
+        //AppSession.CurrentUser.First_name
+        //AppSession.CurrentUser.Last_name
+        //AppSession.CurrentUser.City.City_name
     }
 }

@@ -12,8 +12,6 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using System;
-using System.Linq;
 using Service;
 using EitanBusInfrastructure;
 using System.ComponentModel;
@@ -39,7 +37,6 @@ namespace BusInfrastructureWPF.Pages
                 CitiesList cities = await busService.GetAllCities();
 
                 citiesView = CollectionViewSource.GetDefaultView(cities);
-
                 citiesView.Filter = CityFilter;
 
                 CityComboBox.ItemsSource = citiesView;
@@ -56,21 +53,16 @@ namespace BusInfrastructureWPF.Pages
             {
                 string search = CitySearchTextBox.Text.Trim();
 
-                return city.City_name.IndexOf(
-                    search,
-                    StringComparison.OrdinalIgnoreCase) >= 0;
+                return city.City_name.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0;
             }
 
             return false;
         }
 
-        private void CitySearchTextBox_TextChanged( // פעולת חיפוש
-            object sender, TextChangedEventArgs e)
+        private void CitySearchTextBox_TextChanged(object sender, TextChangedEventArgs e) // פעולת חיפוש
         {
             if (citiesView != null)
-            {
                 citiesView.Refresh();
-            }
         }
 
         private async void Register_Click(object sender, RoutedEventArgs e)
@@ -95,7 +87,7 @@ namespace BusInfrastructureWPF.Pages
             }
 
             // בדיקת אימייל
-            if (!email.Contains("@") || !email.Contains("."))
+            if (!email.Contains("@gmail.com"))
             {
                 ErrorText.Text = "כתובת האימייל אינה תקינה";
                 return;
@@ -108,6 +100,13 @@ namespace BusInfrastructureWPF.Pages
                 return;
             }
 
+            // בדיקת מספר טלפון
+            if (phone.Length != 10 || !phone.All(char.IsDigit))
+            {
+                ErrorText.Text = "מספר הטלפון חייב להכיל בדיוק 10 ספרות";
+                return;
+            }
+
             RegisterButton.IsEnabled = false;
             RegisterButton.Content = "נרשם...";
 
@@ -116,12 +115,7 @@ namespace BusInfrastructureWPF.Pages
                 // בדיקה אם האימייל כבר קיים
                 ProfileList profiles = await busService.GetAllProfiles();
 
-                CityRepresentativeList representatives =
-                    await busService.GetAllCityRepresentatives();
-
-                bool emailExists =
-                    profiles.Any(p => p.Email == email) ||
-                    representatives.Any(p => p.Email == email);
+                bool emailExists = (profiles.Any(p => p.Email == email));
 
                 if (emailExists)
                 {
@@ -155,14 +149,11 @@ namespace BusInfrastructureWPF.Pages
                     NavigationService.Navigate(new LoginPage());
                 }
                 else
-                {
                     ErrorText.Text = "ההרשמה נכשלה, נסה שוב";
-                }
             }
             catch (Exception)
             {
-                ErrorText.Text =
-                    "לא ניתן להתחבר לשרת. בדוק שה-API פועל.";
+                ErrorText.Text = "לא ניתן להתחבר לשרת. בדוק שה-API פועל.";
             }
             finally
             {
