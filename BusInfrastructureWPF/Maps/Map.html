@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>בחירת מסלול</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        html, body, #map {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
+
+    <script>
+        // הגדרת רשת ישראל החדשה
+        proj4.defs("EPSG:2039",
+            "+proj=tmerc +lat_0=31.7343936111111 " +
+            "+lon_0=35.2045169444444 +k=1.0000067 " +
+            "+x_0=219529.584 +y_0=626907.39 " +
+            "+ellps=GRS80 +units=m +no_defs +type=crs");
+
+        // מיקום התחלתי – מרכז ישראל
+        var map = L.map('map').setView([31.8, 34.8], 10);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        var startMarker = null;
+        var endMarker = null;
+        var selectionMode = "start";
+
+        var startPoint = null;
+        var endPoint = null;
+
+        // קבלת בחירת נקודה מהמפה
+        map.on('click', function (e) {
+
+            var point = {
+                latitude: e.latlng.lat,
+                longitude: e.latlng.lng
+            };
+
+            if (selectionMode === "start") {
+
+                startPoint = point;
+
+                if (startMarker !== null)
+                    map.removeLayer(startMarker);
+
+                startMarker = L.circleMarker(e.latlng, {
+                    radius: 9,
+                    color: "#1769AA",
+                    fillColor: "#1769AA",
+                    fillOpacity: 1,
+                    weight: 2
+                }).addTo(map).bindPopup("נקודת התחלה").openPopup();
+
+            }
+            else {
+
+                endPoint = point;
+
+                if (endMarker !== null)
+                    map.removeLayer(endMarker);
+
+                endMarker = L.circleMarker(e.latlng, {
+                    radius: 9,
+                    color: "#15966B",
+                    fillColor: "#15966B",
+                    fillOpacity: 1,
+                    weight: 2
+                }).addTo(map).bindPopup("נקודת סיום").openPopup();
+
+            }
+
+            // שליחת הנקודה ל-WPF
+            window.chrome.webview.postMessage(JSON.stringify({
+                type: selectionMode,
+                latitude: point.latitude,
+                longitude: point.longitude
+            }));
+        });
+
+        // שינוי מצב הבחירה
+        function setSelectionMode(mode) {
+            selectionMode = mode;
+        }
+
+        // מיקום המפה לפי קואורדינטות ITM
+        function setCityCenter(easting, northing) {
+            var result = proj4("EPSG:2039", "EPSG:4326", [easting, northing]);
+
+            // פתיחת המפה במיקוד על העיר
+            map.setView([result[1], result[0]], 14);
+        }</script>
+
+</body>
+</html>

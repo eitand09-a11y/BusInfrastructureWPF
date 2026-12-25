@@ -9,6 +9,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Maps\Map.html" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Maps\Map.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
     <Reference Include="EitanBusInfrastructure">
       <HintPath>..\..\eitand09-a11y\EitanBusInfrastructure\EitanBusInfrastructure\obj\Debug\net8.0\EitanBusInfrastructure.dll</HintPath>
     </Reference>
@@ -19,6 +29,10 @@
 
   <ItemGroup>
     <Folder Include="Pages\Res\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
   </ItemGroup>
 
 </Project>
