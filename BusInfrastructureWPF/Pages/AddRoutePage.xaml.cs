@@ -14,6 +14,9 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.IO;
 using System.Text.Json;
+using Service;
+using EitanBusInfrastructure;
+using System.Globalization;
 
 namespace BusInfrastructureWPF.Pages
 {
@@ -28,11 +31,15 @@ namespace BusInfrastructureWPF.Pages
         private bool startSelected = false;
         private bool endSelected = false;
 
+        private BusService busService = new BusService();
+
         public AddRoutePage()
         {
             InitializeComponent();
 
             InitializeMap();
+
+            LoadDays();
         }
 
         private async void InitializeMap()
@@ -150,6 +157,102 @@ namespace BusInfrastructureWPF.Pages
                 }
 
                 StatusText.Text = "";
+            }
+        }
+
+        private async Task LoadDays()
+        {
+            try
+            {
+                DaysInWeekList days = await busService.GetAllDaysInWeek();
+
+                DayListBox.ItemsSource = days;
+            }
+            catch (Exception ex)
+            {
+                StatusText.Text = "שגיאה בטעינת הימים: " + ex.Message;
+            }
+        }
+
+        private async void AddRoute_Click(object sender, RoutedEventArgs e)
+        {
+            if (!startSelected || !endSelected)
+            {
+                StatusText.Text = "יש לבחור נקודת התחלה ונקודת סיום";
+                return;
+            }
+
+            if (DayListBox.SelectedItems.Count == 0)
+            {
+                StatusText.Text = "יש לבחור לפחות יום אחד";
+                return;
+            }
+
+            if (!TimeOnly.TryParse(ArrivalTimeTextBox.Text, out TimeOnly arrivalTime))
+            {
+                StatusText.Text = "יש להזין שעה תקינה";
+                return;
+            }
+
+            if (AppSession.CurrentUser == null)
+            {
+                StatusText.Text = "לא נמצא משתמש מחובר";
+                return;
+            }
+
+            try
+            {
+                int successCount = 0;
+                int failCount = 0;
+
+                foreach (DaysInWeek selectedDay in DayListBox.SelectedItems)
+                {
+                    Roads road = new Roads
+                    {
+                        Start_latitude = startLatitude.ToString(CultureInfo.InvariantCulture),
+                        Start_longitude = startLongitude.ToString(CultureInfo.InvariantCulture),
+
+                        End_latitude = endLatitude.ToString(CultureInfo.InvariantCulture),
+                        End_longitude = endLongitude.ToString(CultureInfo.InvariantCulture),
+
+                        Arrival_time = arrivalTime,
+
+                        Day = selectedDay,
+
+                        Profile_id = AppSession.CurrentUser
+                    };
+
+                    int result = await busService.InsertARoad(road);
+
+                    if (result == 1)
+                    {
+                        successCount++;
+                    }
+                    else
+                    {
+                        failCount++;
+                    }
+                }
+
+                if (failCount == 0)
+                {
+                    MessageBox.Show(
+                        $"נוספו בהצלחה {successCount} מסלולים!",
+                        "הצלחה",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+
+                    NavigationService?.GoBack();
+                }
+                else
+                {
+                    StatusText.Text =
+                        $"נוספו {successCount} מסלולים, אך {failCount} נכשלו.";
+                }
+            }
+            catch (Exception ex)
+            {
+                StatusText.Text = "שגיאה בשמירת המסלולים: " + ex.Message;
             }
         }
     }

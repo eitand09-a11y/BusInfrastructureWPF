@@ -66,6 +66,50 @@
                             Click="EndPoint_Click"/>
 
                 </WrapPanel>
+                
+                <StackPanel Orientation="Horizontal"
+            HorizontalAlignment="Center"
+            Margin="5,10">
+
+                    <StackPanel Margin="10,0">
+                        <TextBlock Text="בחר ימים בשבוע"
+               Foreground="#20344A"
+               FontWeight="SemiBold"
+               Margin="0,0,0,5"/>
+
+                        <ListBox x:Name="DayListBox"
+             Width="160"
+             Height="110"
+             SelectionMode="Multiple"
+             DisplayMemberPath="Day"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="10,0">
+        <TextBlock Text="שעת הגעה"
+                   Foreground="#20344A"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,5"/>
+
+        <TextBox x:Name="ArrivalTimeTextBox"
+                 Width="120"
+                 Height="35"
+                 Text="08:00"
+                 VerticalContentAlignment="Center"
+                 TextAlignment="Center"/>
+    </StackPanel>
+
+</StackPanel>
+
+<Button Content="הוסף מסלול"
+        Width="200"
+        Height="45"
+        HorizontalAlignment="Center"
+        Margin="5,10"
+        Background="#1769AA"
+        Foreground="White"
+        FontWeight="Bold"
+        BorderThickness="0"
+        Click="AddRoute_Click"/>
 
                 <TextBlock x:Name="StartCoordinatesText"
                            Text="נקודת התחלה: טרם נבחרה"

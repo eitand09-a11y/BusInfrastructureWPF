@@ -1,0 +1,67 @@
+﻿<UserControl x:Class="BusInfrastructureWPF.Controls.RoadCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+
+    <Border Background="White"
+            BorderBrush="#DCE5EF"
+            BorderThickness="1"
+            CornerRadius="12"
+            Padding="18"
+            Margin="5">
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+
+                <TextBlock Text="{Binding Day.Day}"
+                           FontSize="19"
+                           FontWeight="Bold"
+                           Foreground="#20344A"/>
+
+                <TextBlock Margin="0,10,0,0"
+                           Foreground="#64748B"
+                           FontSize="14">
+                    <Run Text="שעת הגעה: "/>
+                    <Run Text="{Binding Arrival_time}"/>
+                </TextBlock>
+
+                <TextBlock Margin="0,7,0,0"
+                           Foreground="#64748B"
+                           FontSize="13">
+                    <Run Text="נקודת התחלה: "/>
+                    <Run Text="{Binding Start_latitude}"/>
+                    <Run Text=", "/>
+                    <Run Text="{Binding Start_longitude}"/>
+                </TextBlock>
+
+                <TextBlock Margin="0,5,0,0"
+                           Foreground="#64748B"
+                           FontSize="13">
+                    <Run Text="נקודת סיום: "/>
+                    <Run Text="{Binding End_latitude}"/>
+                    <Run Text=", "/>
+                    <Run Text="{Binding End_longitude}"/>
+                </TextBlock>
+
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="מחק מסלול"
+                    Width="105"
+                    Height="38"
+                    Margin="15,0,0,0"
+                    VerticalAlignment="Center"
+                    Background="#FEE2E2"
+                    Foreground="#B91C1C"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="Delete_Click"/>
+
+        </Grid>
+    </Border>
+</UserControl>

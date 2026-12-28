@@ -46,7 +46,7 @@ namespace BusInfrastructureWPF.Pages
 
         private void MyRoutes_Click(object sender, RoutedEventArgs e)
         {
-            //NavigationService.Navigate(new MyRoutesPage());
+            NavigationService.Navigate(new MyRoutesPage());
         }
 
         private void CityControl_Click(object sender, RoutedEventArgs e)
